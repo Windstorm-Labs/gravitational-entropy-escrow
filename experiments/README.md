@@ -17,9 +17,9 @@ The scripts are mirrored from the Zenodo deposit; the Zenodo archive remains the
 - **`interpolation_compare.py`** — three-way comparison of the simple-μ, McGaugh-ν, and quadrature interpolation forms. A smoke test on a SPARC subset (no per-galaxy nuisance marginalization) demonstrating that the three forms produce empirically indistinguishable best-fit residuals once `a_0` is allowed to float.
 - **`sparc_subset_for_interpolation.txt`** — the SPARC subset used in the interpolation comparison. Approximately 200 radial points across 14 galaxies including NGC 3198, NGC 2403, NGC 2915, and DDO 154. Drawn directly from Lelli et al. 2016 Table 2.
 
-### Section 6.1 (Genzel five-case test)
+### `genzel_five_case/` — Section 6.1
 
-The five-case test on Genzel et al. (2017) high-redshift galaxies (Table 1 of the paper) was performed inline against the published Genzel Table I values; no standalone script is deposited. The data inputs are reproduced inline in the relevant section of the paper, and the per-row computation can be implemented in a few lines of NumPy by anyone wishing to reproduce.
+- **`genzel_five_case.py`** — the five-case `a_0` test on the six Genzel et al. (2017) high-redshift galaxies (Table 1 of the paper). Inputs are listed in the script, from Table I of Milgrom (2017), [arXiv:1703.06110](https://arxiv.org/abs/1703.06110). Written after the paper from its Section 6.1 description, because the original calculation was done inline; it reproduces all 20 values of Table 1 to three decimals. Needs numpy only: `python3 genzel_five_case.py`.
 
 ## Required dependencies
 
@@ -38,7 +38,7 @@ pip install numpy pandas matplotlib
 
 ### Section 8.4 (full SPARC analysis)
 
-1. Download the SPARC mass-models table from <http://astroweb.cwru.edu/SPARC/> — specifically the machine-readable file `Table2.mrt` for *"SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves"* (Lelli, McGaugh & Schombert 2016).
+1. Download the SPARC mass-models table from <https://astroweb.case.edu/SPARC/> — specifically the machine-readable file `MassModels_Lelli2016c.mrt` for *"SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves"* (Lelli, McGaugh & Schombert 2016).
 
 2. Place the file inside `experiments/sparc_global_a0/` and rename it `sparc_table2.mrt`.
 

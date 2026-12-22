@@ -13,7 +13,7 @@
 
 ## Published Paper
 
-- **[Windstorm-Institute/gravitational-entropy-escrow](https://github.com/Windstorm-Institute/gravitational-entropy-escrow)** — paper PDF, article HTML, submission scaffolds
+- **[Windstorm-Institute/gravitational-entropy-escrow](https://github.com/Windstorm-Institute/gravitational-entropy-escrow)** — paper PDF, submission scaffolds
 - **Website article:** [windstorminstitute.org/articles/gravitational-entropy-escrow.html](https://windstorminstitute.org/articles/gravitational-entropy-escrow.html)
 - **Zenodo:** [10.5281/zenodo.20031931](https://doi.org/10.5281/zenodo.20031931) (deposited 2026-05-05)
 
@@ -23,7 +23,7 @@
 |----------|-----------|--------------|---------------|
 | **SPARC global deep-MOND `a_0`** | [`experiments/sparc_global_a0/`](experiments/sparc_global_a0/) | Full SPARC RAR re-analysis. Reproduces global `a_0 ≈ 1.24 × 10⁻¹⁰ m/s²`, the per-galaxy distribution, the DDO 154 spot-check, and the RAR plot. | §8.4 |
 | **SPARC interpolation comparison** | [`experiments/sparc_interpolation/`](experiments/sparc_interpolation/) | Three-way smoke test of simple-μ, McGaugh-ν, and quadrature interpolation forms on a ~200-point, ~14-galaxy SPARC subset (NGC 3198, NGC 2403, NGC 2915, DDO 154, …). Bundled subset included; full SPARC table required for §8.4. | §10 |
-| Genzel five-case test | *(no standalone script — inline in paper)* | The five-case test on Genzel et al. (2017) high-redshift galaxies (Table 1) was performed inline against the published Genzel Table I values; reproducible in a few lines of NumPy. | §6.1 |
+| **[`genzel_five_case.py`](experiments/genzel_five_case/genzel_five_case.py)** | `experiments/genzel_five_case/` | The five-case test on the six Genzel et al. (2017) high-redshift galaxies (Table 1). Written after the paper from its §6.1 description (the original calculation was done inline); it reproduces all 20 values of Table 1 to three decimals. | §6.1 |
 
 See [`experiments/README.md`](experiments/README.md) for full reproduction instructions, dependencies, and methodology notes.
 
@@ -35,16 +35,16 @@ The Python analysis scripts in this repo are mirrored from the Zenodo deposit. T
 
 ## Data sources
 
-- **SPARC mass-models table** (Lelli, McGaugh & Schombert 2016): publicly available from [astroweb.cwru.edu/SPARC](https://astroweb.cwru.edu/SPARC/). **Not redistributed in this repo** — download `Table2.mrt` directly from the SPARC project, drop it into `experiments/sparc_global_a0/sparc_table2.mrt`, and run.
+- **SPARC mass-models table** (Lelli, McGaugh & Schombert 2016): publicly available from [astroweb.case.edu/SPARC](https://astroweb.case.edu/SPARC/). **Not redistributed in this repo** — download the mass-models table (`MassModels_Lelli2016c.mrt`) directly from the SPARC project, save it as `experiments/sparc_global_a0/sparc_table2.mrt`, and run.
 - **SPARC subset for §10**: bundled inline at `experiments/sparc_interpolation/sparc_subset_for_interpolation.txt` (drawn from Lelli 2016 Table 2, ~200 radial points across 14 galaxies).
-- **Genzel et al. (2017) Table I**: the six high-z disk galaxy values used in the §6.1 five-case test are reproduced inline in the paper.
+- **Genzel et al. (2017) Table I**: the six high-z disk galaxy values used in the §6.1 five-case test, as tabulated in Table I of Milgrom (2017), [arXiv:1703.06110](https://arxiv.org/abs/1703.06110), are listed in `experiments/genzel_five_case/genzel_five_case.py`.
 
 ## Reproduction
 
 - **Python:** 3.11 or later
 - **Dependencies:** `numpy`, `pandas`, `matplotlib` (matplotlib only required for §8.4)
-- **Total compute:** ~10 seconds for the SPARC interpolation comparison; ~30 seconds for the full SPARC RAR re-analysis once the Table2.mrt download is in place
-- **External data:** SPARC `Table2.mrt` (download separately per above) for §8.4; bundled subset suffices for §10
+- **Total compute:** ~10 seconds for the SPARC interpolation comparison; ~30 seconds for the full SPARC RAR re-analysis once the SPARC table download is in place
+- **External data:** SPARC `MassModels_Lelli2016c.mrt` (download separately per above) for §8.4; bundled subset suffices for §10
 
 ## Posture
 
